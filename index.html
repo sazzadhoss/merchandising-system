@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merchandising System — MVP Phase 1</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f6f8;color:#17202a}
+header{background:#111;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header b{font-size:19px}.badge{background:#e33;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;background:#fff;border-bottom:1px solid #ddd}
+nav button{padding:9px 14px;border:1px solid #ccc;background:#fff;border-radius:8px;cursor:pointer;font-size:15px}
+nav button.on{background:#111;color:#fff}
+main{padding:16px;max-width:1150px;margin:auto}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 4px #0002}.card h2{margin:4px 0;font-size:28px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}th,td{padding:9px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
+th{background:#111;color:#fff}.wrap{overflow-x:auto}input,select{padding:9px;border:1px solid #bbb;border-radius:7px;margin:3px;font-size:14px}
+.btn{background:#c00;color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer}.btn2{background:#111}
+#login{max-width:420px;margin:8vh auto;background:#fff;padding:26px;border-radius:14px;box-shadow:0 4px 20px #0003}
+#login input,#login select{width:100%;margin:6px 0}.hidden{display:none}.note{background:#fff8d6;padding:10px;border-radius:8px;margin:10px 0}
+.del{background:none;border:0;color:#c00;cursor:pointer;font-size:16px}
+</style></head><body>
+<div id="login">
+<h2>🧥 Merchandising System</h2><p>Team login — <b>DEMO mode</b> (sample data). Real login Supabase diye hobe.</p>
+<select id="user">
+<option value="Soikat|Manager/Admin">Soikat — Manager/Admin</option>
+<option value="Sazzad|Merchandiser/Admin" selected>Sazzad — Merchandiser/Admin</option>
+<option value="Parvez|Merchandiser">Parvez — Merchandiser</option>
+<option value="Shamim|CAD-Booking">Shamim — CAD/Booking</option>
+</select>
+<input id="pass" type="password" placeholder="Demo password (jekono)">
+<button class="btn" style="width:100%" onclick="doLogin()">Login</button>
+<p style="font-size:13px;color:#666">⚠️ Demo-te real PO/FOB/payment data dio na. Sample data marked.</p>
+</div>
+
+<div id="app" class="hidden">
+<header><b>🧥 Merchandising System <span class="badge">MVP Phase 1 · DEMO</span></b>
+<span><span id="who"></span> <button onclick="logout()">Logout</button></span></header>
+<nav id="nav"></nav><main id="main"></main>
+</div>
+
+<script>
+// ===== Supabase-ready config (real project hole ekhane bosbe, ekhon demo) =====
+const CONFIG={supabaseUrl:"",supabaseAnonKey:"",demoMode:true};
+
+const seed={
+styles:[
+["Dec'26","A8EC4",14762,"EMEA","PO pending","Sample"],["Dec'26","A8EC3",10981,"EMEA","PO pending","Sample"],
+["Dec'26","A89HR",10753,"EMEA","PO pending","Sample"],["Dec'26","A8EC8",9273,"EMEA","PO pending","Sample"],
+["Dec'26","A8EC9",9054,"EMEA","PO pending","Sample"],["Dec'26","A8EC6",8647,"NORA/EMEA","PO pending","Sample"],
+["Dec'26","A8EC5",6725,"EMEA","PO pending","Sample"],["Dec'26","A8EKQ",6403,"EMEA","PO pending","Sample"],
+["Dec'26","A8Q04",6202,"EMEA","PO pending","Sample"],["Dec'26","A89HS",6006,"EMEA","PO pending","Sample"],
+["Dec'26","A8NQD",4462,"EMEA","PO pending","Sample"],["Dec'26","A8N1E",3715,"EMEA","Partial PO","Sample"],
+["Dec'26","A8JZP",2896,"EMEA","PO pending","Sample"],["Dec'26","A8G95",2794,"EMEA","PO pending","Sample"],
+["Dec'26","A8ECB",2222,"APAC","PO pending","Sample"],["Dec'26","A7X6D",2003,"EMEA","PO pending","Sample"],
+["Dec'26","A8JT0",1265,"EMEA","PO pending","Sample"],["Dec'26","A8E1H",1248,"EMEA","PO pending","Sample"]],
+bookings:[
+["Best Pacific","Elastic/Webbing","35,617 Yds","Booked","Sazzad"],["Etextint","Heat transfer/logo","262,255 pcs","PI received","Sazzad"],
+["Prym","Snap/button","Sample qty","PI received","Sazzad"],["Chun Wo Ho","Interlining","4,867 Yds","PI revision","Sazzad"],
+["Wilson","Tape/elastic","97,669 Yds","PI received","Sazzad"],["Morito","Hook/loop","69,900 pcs","PI awaited","Sazzad"]],
+pis:[
+["PI-SAMPLE-01","Best Pacific","Sample value","Delivery date pending","Sign-back pending"],
+["PI-SAMPLE-02","Chun Wo Ho","Sample value","Qty revision","Sign-back pending"],
+["PI-SAMPLE-03","Huge Bamboo","Sample value","ETD pending","Sign-back pending"]],
+payments:[
+["Sample PI","TT","Sample amount","Pending","Commercial"],["Sample PI 2","LC","Sample amount","Pending","Commercial"]]
+};
+let db=JSON.parse(localStorage.getItem("merchMVP")||"null")||seed;
+let me=null,tab="Dashboard";
+const tabs=["Dashboard","Buy / Style / PO","Booking","PI","Payment","Team & Roles"];
+function save(){localStorage.setItem("merchMVP",JSON.stringify(db))}
+function doLogin(){const v=document.getElementById("user").value.split("|");me={name:v[0],role:v[1]};
+document.getElementById("login").classList.add("hidden");document.getElementById("app").classList.remove("hidden");
+document.getElementById("who").textContent=me.name+" ("+me.role+")";render()}
+function logout(){location.reload()}
+function isAdmin(){return me.role.includes("Admin")}
+function render(){
+document.getElementById("nav").innerHTML=tabs.map(t=>`<button class="${t==tab?'on':''}" onclick="tab='${t}';render()">${t}</button>`).join("");
+const m=document.getElementById("main");
+if(tab=="Dashboard"){
+const qty=db.styles.reduce((a,r)=>a+(+r[2]||0),0);
+m.innerHTML=`<div class="note">👋 Welcome ${me.name} — Dec'26 buy sample data. Real data Supabase login-er pore asbe.</div>
+<div class="cards">
+<div class="card">Total Styles<h2>${db.styles.length}</h2>Dec'26 buy</div>
+<div class="card">Total Qty<h2>${qty.toLocaleString()}</h2>pcs (sample)</div>
+<div class="card">Bookings<h2>${db.bookings.length}</h2>supplier booking</div>
+<div class="card">PI Pending<h2>${db.pis.length}</h2>sign-back baki</div>
+<div class="card">Payment Pending<h2>${db.payments.length}</h2>TT/LC baki</div>
+</div><h3>Pending PI</h3>${tbl(db.pis,["PI No","Supplier","Value","Status","Sign-back"])}`;
+}
+else if(tab=="Buy / Style / PO")m.innerHTML=section("styles",["Buy","Style","Qty","Region","PO Status","Note"],
+`<input id="f0" placeholder="Buy e.g. Dec'26"><input id="f1" placeholder="Style"><input id="f2" type="number" placeholder="Qty"><input id="f3" placeholder="Region"><input id="f4" placeholder="PO Status"><input id="f5" placeholder="Note">`);
+else if(tab=="Booking")m.innerHTML=section("bookings",["Supplier","Item","Qty","Status","Owner"],
+`<input id="f0" placeholder="Supplier"><input id="f1" placeholder="Item"><input id="f2" placeholder="Qty"><input id="f3" placeholder="Status"><input id="f4" placeholder="Owner">`);
+else if(tab=="PI")m.innerHTML=section("pis",["PI No","Supplier","Value","Status","Sign-back"],
+`<input id="f0" placeholder="PI No"><input id="f1" placeholder="Supplier"><input id="f2" placeholder="Value"><input id="f3" placeholder="Status"><input id="f4" placeholder="Sign-back">`);
+else if(tab=="Payment")m.innerHTML=section("payments",["PI","Type TT/LC","Amount","Status","Owner"],
+`<input id="f0" placeholder="PI"><input id="f1" placeholder="TT/LC"><input id="f2" placeholder="Amount"><input id="f3" placeholder="Status"><input id="f4" placeholder="Owner">`);
+else m.innerHTML=`<h3>Team & Roles</h3>${tbl([
+["Soikat","Manager/Admin","Sob dekha, approve, delete, user manage"],
+["Sazzad","Merchandiser/Admin","Sob module add/edit"],
+["Parvez","Merchandiser","Nijer data edit, baki view"],
+["Shamim","CAD-Booking","Booking/CAD edit, baki view"]],["Name","Role","Permission"])}
+<div class="note">Phase 2: TNA/Shipment · Phase 3: Post Cost + Daily Task · Phase 4: Reminder + PWA</div>
+<button class="btn btn2" onclick="if(confirm('Sample data reset?')){localStorage.removeItem('merchMVP');location.reload()}">Reset sample data</button>`;
+}
+function tbl(rows,heads,key){
+return `<div class="wrap"><table><tr>${heads.map(h=>`<th>${h}</th>`).join("")}${key&&isAdmin()?"<th></th>":""}</tr>
+${rows.map((r,i)=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}${key&&isAdmin()?`<td><button class="del" onclick="del('${key}',${i})">✕</button></td>`:""}</tr>`).join("")}</table></div>`}
+function section(key,heads,form){
+return `<h3>${tab}</h3><input placeholder="🔍 Search..." oninput="search(this.value)" style="width:260px">
+<div id="tbl">${tbl(db[key],heads,key)}</div><h4>Add new</h4>${form}<button class="btn" onclick="add('${key}',${heads.length})">+ Add</button>`}
+function add(key,n){const r=[];for(let i=0;i<n;i++)r.push(document.getElementById("f"+i).value||"-");
+db[key].push(r);save();render()}
+function del(key,i){if(confirm("Delete?")){db[key].splice(i,1);save();render()}}
+function search(q){document.querySelectorAll("#tbl tr").forEach((tr,i)=>{if(i)tr.style.display=tr.textContent.toLowerCase().includes(q.toLowerCase())?"":"none"})}
+</script></body></html>
