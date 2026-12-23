@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-23",
+  "date_label": "Wednesday, 23 December 2026",
+  "last_updated": "23 Dec 2026, 21:06 Asia/Dhaka",
+  "source": "Outlook PepperMail (last sync 23 Dec 14:49, mail up to 14:53) + Google Drive checks up to 20:44",
+  "sync_note": "PepperMail sync stale after 14:49 — PC/script run hole notun mail asbe. Drive-e 20:44 porjonto notun PI/mail nai.",
+  "important_mail": {
+    "count": 20,
+    "urgent": 3,
+    "pending": 14,
+    "pending_items": [
+      {
+        "supplier": "Prym",
+        "buy": "Nov'26",
+        "status": "Bank notice pay nai, sea booking atke",
+        "action": "TT copy shoho reply, booking confirm",
+        "priority": "Urgent"
+      },
+      {
+        "supplier": "Etextint",
+        "buy": "Nov'26",
+        "status": "2 shipment combine korbe kina decision chay",
+        "action": "Combine/alada decision reply",
+        "priority": "Urgent"
+      },
+      {
+        "supplier": "CADICA",
+        "buy": "Nov'26",
+        "status": "Payment received, ready goods partial ship decision chay",
+        "action": "Shipment decision + VF test status",
+        "priority": "High"
+      },
+      {
+        "supplier": "Paxar / Avery",
+        "buy": "Dec'26",
+        "status": "Hangtag revised form + LPK9 setup pending",
+        "action": "Revised form pathao, setup/PI chase",
+        "priority": "Urgent"
+      },
+      {
+        "supplier": "Top-Textile",
+        "buy": "Dec'26",
+        "status": "A8Q04 shell ex-mill best 31 Mar 2027",
+        "action": "Delivery plan confirm",
+        "priority": "High"
+      },
+      {
+        "supplier": "Checkpoint",
+        "buy": "Dec'26",
+        "status": "Waist-tag OA-te A8N1E missing, security ready est. 15 Jan 2027",
+        "action": "OA correction confirm",
+        "priority": "High"
+      }
+    ]
+  },
+  "dec26": {
+    "styles": 18,
+    "qty": 109411,
+    "po": "A8N1E partial PO 2,048/3,715 pcs, CRD 26-27 Apr 2027; baki 17 style PO pending",
+    "post_cost_known_usd": 187220.9,
+    "pi": [
+      {
+        "supplier": "Best Pacific",
+        "status": "PI qty/value OK, 20 row delivery date blank",
+        "action": "Delivery date confirm, sign-back pending"
+      },
+      {
+        "supplier": "Chun Wo Ho",
+        "status": "PI bulk short 417 Yds, PP 150 Yds missing",
+        "action": "Revised PI chase"
+      },
+      {
+        "supplier": "Huge Bamboo",
+        "status": "Lining PI 37,224 Yds received, qty OK",
+        "action": "Payment term/ETD confirm, sign-back 2 working days"
+      },
+      {
+        "supplier": "Etextint",
+        "status": "PI exact, ETD pending",
+        "action": "ETD chase"
+      },
+      {
+        "supplier": "Prym",
+        "status": "PI received, ready around 27 Jan 2027",
+        "action": "Exact ETD confirm"
+      },
+      {
+        "supplier": "Morito",
+        "status": "Goods arranged, PI by 7 Jan 2027",
+        "action": "PI wait"
+      },
+      {
+        "supplier": "Jinwon",
+        "status": "PI exact, ETD 19 Jan 2027",
+        "action": "Sign-back done"
+      }
+    ],
+    "booking_pending": [
+      "YKK",
+      "Freudenberg",
+      "Coats"
+    ],
+    "cs_approval": "Confirm pending"
+  },
+  "nov26": {
+    "styles": 16,
+    "qty": 116442,
+    "post_cost_usd": 1129217.79,
+    "shipment": [
+      {
+        "supplier": "Prym",
+        "status": "12 carton ready, bank notice na pele sea booking hobe na, ETD 27 Dec risk"
+      },
+      {
+        "supplier": "YKK",
+        "status": "382 carton shipping docs esheche, release pending"
+      },
+      {
+        "supplier": "Best Pacific",
+        "status": "Bulk sea + PPS courier reply deya, PL/PI exact"
+      },
+      {
+        "supplier": "NIFCO",
+        "status": "Revised invoice esheche, pickup 24 Dec"
+      },
+      {
+        "supplier": "UTX / Unitex",
+        "status": "ETA Chattogram 5 Jan 2027 tentative"
+      },
+      {
+        "supplier": "Formosa",
+        "status": "ETD 29 Dec, delay"
+      },
+      {
+        "supplier": "Chun Wo Ho",
+        "status": "33 carton pickup/vessel confirm pending"
+      }
+    ],
+    "payment_pending": [
+      "Etextint balance TT copy",
+      "Avery payment reminder",
+      "Checkpoint payment breakdown"
+    ]
+  }
+}
